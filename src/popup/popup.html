@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalExam Auto Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 GlobalExam Auto Helper</h1>
+    
+    <div class="control-group">
+      <label>
+        <input type="checkbox" id="autoCorrect" checked>
+        <span>Auto-correction automatique</span>
+      </label>
+      <label>
+        <input type="checkbox" id="autoNext" checked>
+        <span>Passage automatique (Next/Confirm)</span>
+      </label>
+      <label>
+        <input type="checkbox" id="autoViewCorrection" checked>
+        <span>Cliquer sur "View correction"</span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="control-group">
+      <div class="delay-group">
+        <label>Délai validation (Confirm)</label>
+        <div>
+          <input type="number" id="confirmDelay" min="0" max="10" step="0.5" value="1">
+          <span>sec</span>
+        </div>
+      </div>
+      <div class="delay-group">
+        <label>Délai question suivante</label>
+        <div>
+          <input type="number" id="nextDelay" min="0" max="10" step="0.5" value="2">
+          <span>sec</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button id="startAuto" class="btn-primary">▶️ Démarrer l'automatisation</button>
+    <button id="stopAuto" class="btn-danger" style="display: none;">⏹️ Arrêter</button>
+    <button id="nextQuestion" class="btn-secondary">➡️ Question suivante</button>
+
+    <div id="status" class="status"></div>
+    <div id="stats" class="stats"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

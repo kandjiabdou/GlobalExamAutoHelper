@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "GlobalExam Auto Helper",
+  "version": "1.0.0",
+  "description": "Automatise la correction et la navigation sur GlobalExam",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://exam.global-exam.com/*"
+  ],
+  "action": {
+    "default_title": "GlobalExam Auto Helper"
+  },
+  "icons": {
+    "16": "icons/icone-logo-ge.png",
+    "48": "icons/icone-logo-ge.png",
+    "128": "icons/icone-logo-ge.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://exam.global-exam.com/*"],
+      "js": ["src/content/content.js", "src/content/panel.js"],
+      "css": ["src/content/styles.css"],
+      "run_at": "document_end"
+    }
+  ]
+}

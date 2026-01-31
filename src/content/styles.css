@@ -1,0 +1,322 @@
+/* Styles pour l'extension GlobalExam Auto Helper */
+
+/* ============================================================================
+   PANNEAU FLOTTANT
+   ============================================================================ */
+
+#globalexam-auto-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 320px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  transition: all 0.3s ease;
+}
+
+#globalexam-auto-panel.ge-panel-minimized .ge-panel-content {
+  display: none;
+}
+
+.ge-panel-header {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+}
+
+.ge-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.ge-icon {
+  font-size: 18px;
+}
+
+.ge-panel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.ge-btn-icon {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+  line-height: 1;
+}
+
+.ge-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.ge-panel-content {
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* ============================================================================
+   CONTRÔLES
+   ============================================================================ */
+
+.ge-control-group {
+  margin-bottom: 16px;
+}
+
+.ge-checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+  margin-bottom: 4px;
+}
+
+.ge-checkbox-label:hover {
+  background: #f5f5f5;
+}
+
+.ge-checkbox-label input[type="checkbox"] {
+  margin-right: 8px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.ge-checkbox-label span {
+  font-size: 13px;
+  color: #333;
+}
+
+.ge-delay-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #f9f9f9;
+  border-radius: 6px;
+}
+
+.ge-delay-group label {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+}
+
+.ge-delay-group input[type="number"] {
+  width: 60px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.ge-delay-group input[type="number"]:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.ge-delay-group span {
+  margin-left: 4px;
+  font-size: 12px;
+  color: #888;
+}
+
+/* ============================================================================
+   BOUTONS
+   ============================================================================ */
+
+.ge-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+
+.ge-btn-primary {
+  background: #4CAF50;
+  color: white;
+}
+
+.ge-btn-primary:hover {
+  background: #45a049;
+  transform: translateY(-1px);
+}
+
+.ge-btn-success {
+  background: #FF9800;
+  color: white;
+}
+
+.ge-btn-success:hover {
+  background: #F57C00;
+  transform: translateY(-1px);
+}
+
+.ge-btn-danger {
+  background: #f44336;
+  color: white;
+}
+
+.ge-btn-danger:hover {
+  background: #da190b;
+  transform: translateY(-1px);
+}
+
+.ge-btn-secondary {
+  background: #2196F3;
+  color: white;
+}
+
+.ge-btn-secondary:hover {
+  background: #0b7dda;
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   STATUS ET STATS
+   ============================================================================ */
+
+.ge-status {
+  padding: 8px;
+  border-radius: 6px;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  display: none;
+}
+
+.ge-status.ge-status-active {
+  display: block;
+}
+
+.ge-status.ge-status-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.ge-status.ge-status-error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.ge-status.ge-status-info {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+.ge-stats {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  margin-top: 8px;
+  padding: 6px;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+.ge-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 16px 0;
+}
+
+/* ============================================================================
+   ANCIEN STYLE (INDICATEURS)
+   ============================================================================ */
+
+/* Indicateur visuel que l'extension est active */
+.globalexam-auto-indicator {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: #4CAF50;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 999999;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Surbrillance des bonnes réponses */
+.globalexam-correct-answer {
+  outline: 2px solid #4CAF50 !important;
+  outline-offset: 2px;
+  animation: highlight 1s ease-in-out;
+}
+
+@keyframes highlight {
+  0%, 100% {
+    outline-color: #4CAF50;
+  }
+  50% {
+    outline-color: #81C784;
+  }
+}
+
+/* Style pour les boutons cliqués automatiquement */
+button.globalexam-auto-clicked {
+  position: relative;
+}
+
+button.globalexam-auto-clicked::after {
+  content: '✓';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4CAF50;
+  font-weight: bold;
+  animation: fadeInOut 1s;
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
