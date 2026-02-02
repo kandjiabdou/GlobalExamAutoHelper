@@ -18,28 +18,25 @@ function clickElement(element) {
 }
 
 /**
- * Trouve la prochaine activité à faire
+ * Trouve une activité au hasard
  */
 export function findNextActivity() {
   const activityCards = Array.from(document.querySelectorAll(SELECTORS.ACTIVITY_CARDS));
   console.log(`[Training] Recherche activité : ${activityCards.length} cartes trouvées`);
   
-  for (const card of activityCards) {
-    const hasChevronRight = card.querySelector(SELECTORS.ACTIVITY_CHEVRON_RIGHT);
-    const hasCheck = card.querySelector(SELECTORS.ACTIVITY_CHECK);
-    const hasLock = card.querySelector(SELECTORS.ACTIVITY_LOCK);
-    
-    const activityName = card.querySelector('p')?.textContent || 'Sans nom';
-    console.log(`[Training] Carte: ${activityName} - Chevron: ${!!hasChevronRight}, Check: ${!!hasCheck}, Lock: ${!!hasLock}`);
-    
-    if (hasChevronRight && !hasCheck && !hasLock) {
-      console.log(`[Training] ✓ Activité trouvée: ${activityName}`);
-      return card;
-    }
+  if (activityCards.length === 0) {
+    console.log('[Training] ✗ Aucune activité trouvée');
+    return null;
   }
   
-  console.log('[Training] ✗ Aucune activité disponible trouvée');
-  return null;
+  // Sélectionner une activité au hasard
+  const randomIndex = Math.floor(Math.random() * activityCards.length);
+  const selectedCard = activityCards[randomIndex];
+  
+  const activityName = selectedCard.querySelector('p')?.textContent || 'Sans nom';
+  console.log(`[Training] ✓ Activité aléatoire sélectionnée (${randomIndex + 1}/${activityCards.length}): ${activityName}`);
+  
+  return selectedCard;
 }
 
 /**

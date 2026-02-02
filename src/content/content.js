@@ -50,7 +50,8 @@ const CONFIG = {
     SKIP: ['Skip', 'Passer'],
     FINISH: ['Finish', 'Terminer'],
     COMPLETE: ['Exercise completed', 'Exercice terminé', 'Well done', 'Congratulations'],
-    BACK_TO_LIST: ['Back to the list', 'Retour à la liste']
+    BACK_TO_LIST: ['Back to the list', 'Retour à la liste'],
+    REPLAY: ['Replay training session', 'Rejouer', 'Replay']
   }
 };
 
@@ -175,6 +176,33 @@ function isFinishPage() {
 function isOnActivityListPage() {
   const activityCards = document.querySelectorAll(CONFIG.SELECTORS.ACTIVITY_CARDS);
   return activityCards.length > 0;
+}
+
+function isOnReplayPage() {
+  // Page de résultats d'une activité déjà terminée avec bouton "Replay training session"
+  const replayLink = Array.from(document.querySelectorAll('a[href*="/training/activity/start"]'));
+  return replayLink.some(link => 
+    CONFIG.BUTTON_TEXTS.REPLAY.some(text => link.textContent.includes(text))
+  );
+}
+
+async function clickReplayButton() {
+  const replayLinks = Array.from(document.querySelectorAll('a[href*="/training/activity/start"]'));
+  
+  for (const link of replayLinks) {
+    const hasReplayText = CONFIG.BUTTON_TEXTS.REPLAY.some(text => link.textContent.includes(text));
+    
+    if (hasReplayText) {
+      console.log('[Training] ✓ Bouton Replay trouvé, clic...');
+      sendStatusUpdate('Relancement de l\'activité...', 'info');
+      clickElement(link);
+      await wait(CONFIG.DELAYS.ACTIVITY_LOAD);
+      return true;
+    }
+  }
+  
+  console.log('[Training] ✗ Bouton Replay non trouvé');
+  return false;
 }
 
 function isOnActivityCompletePage() {
@@ -351,23 +379,19 @@ function findNextActivity() {
   const activityCards = Array.from(document.querySelectorAll(CONFIG.SELECTORS.ACTIVITY_CARDS));
   console.log(`[Training] Recherche activité : ${activityCards.length} cartes trouvées`);
   
-  for (const card of activityCards) {
-    // Les activités disponibles n'ont NI check (complétées) NI lock (verrouillées)
-    const hasCheck = card.querySelector('svg.fa-check, svg[data-icon="check"]');
-    const hasLock = card.querySelector('svg.fa-lock, svg[data-icon="lock"]');
-    
-    const activityName = card.querySelector('p')?.textContent || 'Sans nom';
-    console.log(`[Training] Carte: ${activityName} - Check: ${!!hasCheck}, Lock: ${!!hasLock}`);
-    
-    // Une activité est disponible si elle n'a NI check NI lock
-    if (!hasCheck && !hasLock) {
-      console.log(`[Training] ✓ Activité disponible trouvée: ${activityName}`);
-      return card;
-    }
+  if (activityCards.length === 0) {
+    console.log('[Training] ✗ Aucune activité trouvée');
+    return null;
   }
   
-  console.log('[Training] ✗ Aucune activité disponible trouvée');
-  return null;
+  // Sélectionner une activité au hasard
+  const randomIndex = Math.floor(Math.random() * activityCards.length);
+  const selectedCard = activityCards[randomIndex];
+  
+  const activityName = selectedCard.querySelector('p')?.textContent || 'Sans nom';
+  console.log(`[Training] ✓ Activité aléatoire sélectionnée (${randomIndex + 1}/${activityCards.length}): ${activityName}`);
+  
+  return selectedCard;
 }
 
 async function clickNextActivity() {
@@ -452,6 +476,15 @@ async function runAutoCycle() {
   if (!state.isAutoRunning) return;
 
   try {
+    // Vérifier si on est sur la page Replay (activité déjà terminée)
+    if (isOnReplayPage()) {
+      const replayClicked = await clickReplayButton();
+      if (replayClicked) {
+        setTimeout(() => runAutoCycle(), CONFIG.DELAYS.ACTIVITY_LOAD);
+        return;
+      }
+    }
+    
     if (isExerciseComplete()) {
       console.log('[Training] isExerciseComplete détecté');
       incrementActivities();
@@ -590,6 +623,8 @@ window.stopAutomation = stopAutomation;
 window.startTrainingMode = startTrainingMode;
 window.handleNextQuestion = handleNextQuestion;
 window.isOnActivityListPage = isOnActivityListPage;
+window.isOnReplayPage = isOnReplayPage;
+window.clickReplayButton = clickReplayButton;
 window.findNextActivity = findNextActivity;
 window.globalExamState = state;
 
